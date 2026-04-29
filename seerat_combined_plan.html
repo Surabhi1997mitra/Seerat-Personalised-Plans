@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a1a1a">
+<title>Seerat — Diet & Workout Plan</title>
+<style>
+:root {
+  --serif: 'Georgia', 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --ink: #1a1a1a; --ink-mid: #444; --ink-soft: #888;
+  --paper: #faf8f4; --warm: #f2ede4;
+  --accent: #c0392b; --accent-soft: #fdf0ee;
+  --teal: #1a6b5a; --teal-soft: #e6f4f1;
+  --amber-soft: #fdf4e3; --amber: #c17f24;
+  --border: #e2dcd3;
+  --info: #1d56c4; --info-soft: #eef3fd;
+  --nav: 60px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:var(--sans);color:var(--ink);font-size:15px;line-height:1.7;padding-bottom:calc(var(--nav) + 12px)}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;height:var(--nav);background:#111;display:flex;z-index:999;border-top:1px solid rgba(255,255,255,0.07);box-shadow:0 -4px 20px rgba(0,0,0,0.3)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:rgba(255,255,255,0.38);font-size:9px;letter-spacing:0.06em;text-transform:uppercase;font-family:var(--sans);transition:color 0.15s;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bnav-icon{font-size:18px;line-height:1}
+
+/* COVER */
+#cover{background:var(--ink);color:#fff;padding:52px 22px 52px;position:relative;overflow:hidden}
+#cover::before{content:'';position:absolute;top:-60px;right:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,0.05);pointer-events:none}
+#cover::after{content:'';position:absolute;bottom:-40px;left:20%;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,0.03);pointer-events:none}
+.cover-eyebrow{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:18px}
+.cover-name{font-family:var(--serif);font-size:52px;line-height:1.0;margin-bottom:14px;font-weight:400}
+.cover-name em{color:var(--accent);font-style:italic}
+.cover-sub{font-size:14px;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:28px;max-width:300px}
+.cover-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:28px}
+.cpill{font-size:11px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.55)}
+.cover-coach{font-family:var(--serif);font-size:18px;font-style:italic;color:rgba(255,255,255,0.5)}
+.cover-role{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.22);margin-top:3px}
+
+/* SECTION STRUCTURE */
+.sec-anchor{display:block}
+.ph{padding:28px 20px 16px;border-bottom:1px solid var(--border);background:var(--paper)}
+.ph-eye{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.ph-title{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.15;color:var(--ink)}
+.cx{padding:18px 16px}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.card.hi{border-color:var(--accent);border-width:2px}
+.card.hi-teal{border-color:var(--teal);border-width:2px}
+.ch{padding:13px 15px;background:var(--warm);border-bottom:1px solid var(--border)}
+.ch.acc{background:var(--accent-soft)}
+.ch.teal{background:var(--teal-soft)}
+.ch.info{background:var(--info-soft)}
+.ch.amber{background:var(--amber-soft)}
+.ct{font-weight:500;font-size:14px;line-height:1.4}
+.ch.acc .ct{color:var(--accent)}
+.ch.teal .ct{color:var(--teal)}
+.ch.info .ct{color:var(--info)}
+.ch.amber .ct{color:var(--amber)}
+.cm{font-size:11px;color:var(--ink-soft);margin-top:3px}
+.cb{padding:13px 15px;font-size:13.5px;color:var(--ink-mid);line-height:1.8}
+
+/* ALERTS */
+.al{border-radius:10px;padding:12px 14px;margin-bottom:11px;font-size:13.5px;line-height:1.7}
+.al.d{background:var(--accent-soft);border-left:3px solid var(--accent);color:#7a1a14}
+.al.w{background:var(--amber-soft);border-left:3px solid var(--amber);color:#5a3a0a}
+.al.ok{background:var(--teal-soft);border-left:3px solid var(--teal);color:#0d3d30}
+.al.i{background:var(--info-soft);border-left:3px solid var(--info);color:#1a3a8a}
+.al b,.al strong{font-weight:600}
+
+/* NOTES */
+.nt{border-radius:8px;padding:9px 11px;margin-top:10px;font-size:12.5px;line-height:1.65}
+.nt.d{background:var(--accent-soft);color:#7a1a14}
+.nt.w{background:var(--amber-soft);color:#5a3a0a}
+.nt.ok{background:var(--teal-soft);color:#0d3d30}
+.nt.i{background:var(--info-soft);color:#1a3a8a}
+
+/* BADGES */
+.bx{display:inline-block;font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:20px;margin-left:4px;vertical-align:middle}
+.bx.d{background:var(--accent);color:#fff}
+.bx.ok{background:var(--teal);color:#fff}
+.bx.i{background:var(--info);color:#fff}
+.bx.w{background:var(--amber);color:#fff}
+.bx.new{background:#1a1a1a;color:#fff}
+
+/* STATS GRID */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.stats.three{grid-template-columns:1fr 1fr 1fr}
+.st{background:var(--paper);padding:14px 12px}
+.stl{font-size:10px;color:var(--ink-soft);letter-spacing:0.03em;margin-bottom:3px}
+.stv{font-family:var(--serif);font-size:21px;color:var(--ink);line-height:1}
+.stu{font-size:10px;color:var(--ink-soft);margin-top:2px}
+.st.acc{background:var(--accent-soft)}
+.st.acc .stv{color:var(--accent)}
+.st.tl{background:var(--teal-soft)}
+.st.tl .stv{color:var(--teal)}
+.st.wn{background:var(--amber-soft)}
+.st.wn .stv{color:var(--amber)}
+
+/* TABLE ROWS */
+.tr{border-bottom:1px solid var(--border);padding:13px 15px}
+.tr:last-child{border-bottom:none}
+.trm{font-size:10px;font-weight:600;color:var(--ink-soft);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:3px}
+.trv{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.trd{font-size:12.5px;color:var(--ink-mid);line-height:1.6}
+
+/* SNACKS */
+.snk{background:var(--warm);border:1px solid var(--border);border-radius:12px;padding:13px 14px;margin-bottom:10px}
+.snkn{font-weight:600;font-size:14px;color:var(--ink);margin-bottom:5px}
+.snkb{font-size:13px;color:var(--ink-mid);line-height:1.7;margin-bottom:5px}
+.snkm{font-size:11px;color:var(--ink-soft)}
+
+/* SECTION LABELS */
+.div{height:1px;background:var(--border);margin:22px 0}
+.slbl{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+.stit{font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.2;margin-bottom:13px}
+
+/* MACRO BAR */
+.macro-bar{margin:14px 0 6px}
+.macro-bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);margin-bottom:5px}
+.macro-bar-track{height:6px;background:var(--border);border-radius:10px;overflow:hidden;display:flex;gap:2px}
+.mb-p{background:#1a6b5a;height:100%;border-radius:10px}
+.mb-c{background:#1d56c4;height:100%;border-radius:10px}
+.mb-f{background:#c17f24;height:100%;border-radius:10px}
+.macro-legend{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.ml-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--ink-soft)}
+.ml-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* DAY TOGGLE */
+.day-toggle-wrap{display:flex;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.day-toggle-btn{flex:1;padding:10px;text-align:center;font-size:12px;font-weight:500;cursor:pointer;background:var(--paper);color:var(--ink-soft);border:none;font-family:var(--sans);transition:all 0.2s}
+.day-toggle-btn.active{background:var(--ink);color:#fff}
+.diet-variant{display:none}
+.diet-variant.active{display:block}
+
+/* WEEK STRIP */
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.wday{background:var(--paper);padding:12px 6px;text-align:center}
+.wday.gym{background:#1a1a1a}
+.wday.home{background:var(--info-soft)}
+.wday.rest{background:var(--warm)}
+.wd-name{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px}
+.wday.gym .wd-name{color:rgba(255,255,255,0.4)}
+.wday.home .wd-name{color:var(--info)}
+.wd-icon{font-size:18px;margin-bottom:4px}
+.wd-label{font-size:10px;font-weight:600;color:var(--ink);line-height:1.3}
+.wday.gym .wd-label{color:#6BAF85}
+.wday.home .wd-label{color:var(--info)}
+.wday.rest .wd-label{color:var(--ink-soft)}
+
+/* EXERCISE ROWS */
+.ex-row{border-bottom:1px solid var(--border);padding:11px 15px;display:flex;gap:12px;align-items:flex-start}
+.ex-row:last-child{border-bottom:none}
+.ex-n{width:22px;height:22px;border-radius:6px;background:var(--warm);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:11px;font-weight:600;color:var(--ink-soft);flex-shrink:0;margin-top:2px}
+.ex-row.fire .ex-n{background:#1a1a1a;color:#6BAF85}
+.ex-name{font-size:13.5px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.ex-sets{font-size:12px;color:var(--ink-soft)}
+
+/* CIRCUIT */
+.circuit{background:var(--warm);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:8px 0}
+.circuit-hd{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.circuit-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid var(--border)}
+.circuit-row:last-child{border-bottom:none}
+.circuit-reps{font-size:11px;color:var(--ink-soft)}
+
+/* WALK CARD */
+.walk-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.walk-col{background:var(--paper);padding:16px 14px}
+.walk-col.dark{background:#1a1a1a}
+.wc-icon{font-size:26px;margin-bottom:8px}
+.wc-title{font-family:var(--serif);font-size:16px;font-weight:400;color:var(--ink);margin-bottom:5px}
+.walk-col.dark .wc-title{color:#fff}
+.wc-desc{font-size:12.5px;color:var(--ink-mid);line-height:1.6}
+.walk-col.dark .wc-desc{color:rgba(255,255,255,0.55)}
+
+/* FOOTER */
+.foot{background:var(--ink);color:rgba(255,255,255,0.38);padding:26px 20px;font-size:12px;line-height:1.7;margin-top:6px}
+.footn{font-family:var(--serif);font-size:20px;font-style:italic;color:rgba(255,255,255,0.6);margin-bottom:6px}
+
+/* UPDATE TAG */
+.upd-bar{background:var(--warm);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink-mid)}
+.upd-item{display:flex;flex-direction:column;gap:2px}
+.upd-label{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft)}
+.upd-val{font-weight:600;font-size:13px;color:var(--ink)}
+.upd-val.good{color:var(--teal)}
+.upd-val.warn{color:var(--amber)}
+.upd-val.danger{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="cover-eyebrow">Fat Loss + Blood Sugar Plan — Updated Phase</div>
+  <div class="cover-name">Seerat<br><em>Bhatia</em></div>
+  <div class="cover-sub">Home meals, blood sugar management, iron restoration — and a training plan that keeps working.</div>
+  <div class="cover-pills">
+    <span class="cpill">153 cm</span>
+    <span class="cpill">61 kg · ↓3 kg</span>
+    <span class="cpill">1,500 kcal</span>
+    <span class="cpill">90g Protein</span>
+    <span class="cpill">⚠️ Blood Sugar Focus</span>
+    <span class="cpill">4× Gym + 2× Home</span>
+  </div>
+  <div class="cover-coach">Your Coach</div>
+  <div class="cover-role">Fat Loss · Blood Sugar · Strength · April 2026</div>
+</div>
+
+<!-- UPDATE BANNER -->
+<div class="upd-bar">
+  <div class="upd-item"><div class="upd-label">Previous</div><div class="upd-val">64 kg</div></div>
+  <div class="upd-item"><div class="upd-label">Current</div><div class="upd-val good">61 kg ✓</div></div>
+  <div class="upd-item"><div class="upd-label">Glucose</div><div class="upd-val danger">126.80 mg/dL ⚠️</div></div>
+  <div class="upd-item"><div class="upd-label">Haemoglobin</div><div class="upd-val warn">11.3 g/dL ↓</div></div>
+  <div class="upd-item"><div class="upd-label">TSH</div><div class="upd-val good">Normal ✓</div></div>
+  <div class="upd-item"><div class="upd-label">Prolactin</div><div class="upd-val good">Normal ✓</div></div>
+</div>
+
+<!-- ══════════════════════════════ OVERVIEW ══════════════════════════════ -->
+<div id="overview" class="sec-anchor"></div>
+<div class="ph">
+  <div class="ph-eye">Overview</div>
+  <div class="ph-title">Your numbers<br>and what changed.</div>
+</div>
+<div class="cx">
+
+  <!-- BLOOD REPORT ALERTS -->
+  <div class="slbl">Blood report · April 2026</div>
+  <div class="al d"><strong>⚠️ Fasting Glucose — 126.80 mg/dL (Diabetic threshold ≥125)</strong><br>This is the most urgent finding. At 21 years old, this requires a doctor visit and HbA1c test to confirm. Diet management is now about more than fat loss — it directly affects your long-term health. Do not delay this.</div>
+  <div class="al w"><strong>🩸 Mild Iron-Deficiency Anaemia</strong><br>Haemoglobin 11.3 g/dL (Normal: 12–15), PCV 34.4% (Low), MCV 82.9 fL (Low). This triad points to low dietary iron. Will cause fatigue, poor recovery, reduced gym performance. Iron-rich foods + Vitamin C pairing are now woven into every meal.</div>
+  <div class="al ok"><strong>✓ TSH Normal — 0.996 uIU/mL</strong><br>Thyroid is functioning normally. Hypothyroidism is not a factor in weight gain or fatigue here.</div>
+  <div class="al ok"><strong>✓ Prolactin Normal — 15.40 ng/mL</strong><br>No hormonal disruption from pituitary origin. PCOS-related prolactin elevation is not indicated.</div>
+
+  <div class="div"></div>
+
+  <!-- MACROS -->
+  <div class="slbl">Updated targets</div>
+  <div class="stit">Why these numbers<br>and what changed.</div>
+
+  <div class="card">
+    <div class="ch teal"><div class="ct">TDEE & calorie target</div></div>
+    <div>
+      <div class="tr"><div class="trm">Estimated TDEE</div><div class="trv">~1,850 kcal/day</div><div class="trd">61 kg × 1.55 activity multiplier (strength training 4–5 days). This is roughly what she burns on a typical day.</div></div>
+      <div class="tr"><div class="trm">Daily target</div><div class="trv">1,500 kcal · ~350 kcal deficit</div><div class="trd">A moderate deficit that supports fat loss without impacting training performance or worsening blood sugar regulation. Not too aggressive.</div></div>
+      <div class="tr"><div class="trm">Why protein is higher now</div><div class="trv">90g protein (1.48 g/kg)</div><div class="trd">Increased from 85g. On a deficit, muscle is at risk. Higher protein protects it, keeps her fuller, and helps with blood sugar stability throughout the day.</div></div>
+      <div class="tr"><div class="trm">Why carbs are lower now</div><div class="trv">205g carbs ↓ from 240g</div><div class="trd">With fasting glucose at diabetic threshold, reducing total carbs and shifting to low-GI sources (millet rotis, legumes, brown rice) is essential.</div></div>
+    </div>
+  </div>
+
+  <!-- MACRO STATS -->
+  <div class="stats three">
+    <div class="st tl"><div class="stl">Protein</div><div class="stv">90g</div><div class="stu">↑ from 85g</div></div>
+    <div class="st"><div class="stl">Carbs</div><div class="stv">205g</div><div class="stu">↓ from 240g</div></div>
+    <div class="st wn"><div class="stl">Fat</div><div class="stv">35g</div><div class="stu">unchanged</div></div>
+  </div>
+  <div class="stats">
+    <div class="st acc"><div class="stl">Calories target</div><div class="stv">1,500</div><div class="stu">kcal daily avg</div></div>
+    <div class="st"><div class="stl">Fibre</div><div class="stv">50g</div><div class="stu">↑ from 45g · critical</div></div>
+  </div>
+
+  <!-- MACRO BAR -->
+  <div class="macro-bar">
+    <div class="macro-bar-label"><span>Macro split — 1,500 kcal</span><span>360 + 820 + 315 kcal</span></div>
+    <div class="macro-bar-track">
+      <div class="mb-p" style="width:24%"></div>
+      <div class="mb-c" style="width:55%"></div>
+      <div class="mb-f" style="width:21%"></div>
+    </div>
+    <div class="macro-legend">
+      <div class="ml-item"><div class="ml-dot" style="background:#1a6b5a"></div>Protein 90g · 24%</div>
+      <div class="ml-item"><div class="ml-dot" style="background:#1d56c4"></div>Carbs 205g · 55%</div>
+      <div class="ml-item"><div class="ml-dot" style="background:#c17f24"></div>Fat 35g · 21%</div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- BLOOD SUGAR RULES -->
+  <div class="slbl">Blood sugar protocol — new</div>
+  <div class="stit">4 non-negotiable rules<br>starting now.</div>
+
+  <div class="card hi">
+    <div class="ch acc"><div class="ct">1 — Millet rotis over wheat whenever possible</div></div>
+    <div class="cb">Bajra, jowar, and ragi rotis have a significantly lower glycemic index than wheat rotis — and they're also higher in iron. Two benefits in one. Replace wheat rotis with these wherever possible, especially at dinner.
+      <div class="nt ok">Ragi (finger millet) has the highest iron content among millets. Bajra is the most filling. Both are widely available and easy to make at home.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch acc"><div class="ct">2 — Post-meal walks after lunch and dinner</div></div>
+    <div class="cb">10–15 minutes of slow walking after every main meal is now mandatory. Glucose peaks 30–45 minutes after eating. Movement during this window directly reduces the blood sugar spike. Even walking inside the house counts.
+      <div class="nt d">This is one of the most effective non-medication interventions for blood sugar. At 126.80 mg/dL, this cannot be optional.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch acc"><div class="ct">3 — Rice max 2× per week (reduced from 3–4×)</div></div>
+    <div class="cb">When having rice, portion is 150g cooked (not heaped). Always pair with dal and sabzi — never rice alone. Brown rice preferred. Never have rice at dinner.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch acc"><div class="ct">4 — Tea & coffee minimum 45 min gap from meals</div></div>
+    <div class="cb">Tannins in tea and coffee block iron absorption from food. With Hb at 11.3, this one habit change will meaningfully speed up her anaemia recovery. This applies to chai too.
+      <div class="nt w">Most people with iron deficiency unknowingly cancel out the iron from their food by drinking tea immediately after meals.</div>
+    </div>
+  </div>
+
+  <div class="al i"><strong>Progress so far:</strong> She has lost 3 kg since the January plan — from 64 kg to 61 kg. Good consistent progress. Continue the same deficit approach. The goal now is to also bring blood sugar down over the next 8–12 weeks through dietary and lifestyle changes.</div>
+
+</div>
+
+<!-- ══════════════════════════════ DIET ══════════════════════════════ -->
+<div id="diet" class="sec-anchor"></div>
+<div class="ph">
+  <div class="ph-eye">Nutrition</div>
+  <div class="ph-title">Your daily meal plan.<br>Home-cooked meals.</div>
+</div>
+<div class="cx">
+
+  <!-- DAY TOGGLE -->
+  <div class="day-toggle-wrap">
+    <button class="day-toggle-btn active" onclick="showDiet('train', this)">🏋️ Training Day</button>
+    <button class="day-toggle-btn" onclick="showDiet('rest', this)">🛌 Rest Day</button>
+  </div>
+
+  <!-- ── TRAINING DAY ── -->
+  <div class="diet-variant active" id="diet-train">
+    <div class="al i"><strong>Training day total: 1,500 kcal · P 90g · C 205g · F 35g.</strong> Slightly higher carbs to fuel the session and support recovery. Pre and post-workout meals are mandatory on training days.</div>
+
+    <!-- BREAKFAST -->
+    <div class="card">
+      <div class="ch acc"><div class="ct">Breakfast</div><div class="cm">~350 kcal · P 28g · C 30g · F 12g · Time: within 45 min of waking</div></div>
+      <div class="cb">
+        <strong>Option A — Egg-based (preferred):</strong><br>
+        · 1 whole egg + 3 egg whites as omelet<br>
+        · Handful spinach / methi inside the omelet<br>
+        · Onion, capsicum, tomato<br>
+        · ½ tsp oil only<br>
+        · 2 multigrain or millet rotis OR 2 brown bread slices<br><br>
+        <strong>Option B — Egg-free:</strong><br>
+        · 2 besan chillas with palak, onion, capsicum in the batter<br>
+        · 1 small bowl low-fat curd (no sugar)<br>
+        · OR: poha (1.5 cups cooked) with peanuts + lemon squeeze<br>
+        <div class="nt w">Wait minimum 45–60 minutes after breakfast before drinking tea or coffee. Tannins block iron absorption — critical for her anaemia recovery.</div>
+      </div>
+    </div>
+
+    <!-- LUNCH -->
+    <div class="card">
+      <div class="ch"><div class="ct">Lunch</div><div class="cm">~450 kcal · P 25g · C 55g · F 10g · Time: 1:00–2:00pm</div></div>
+      <div class="cb">
+        <strong>Start with salad — mandatory:</strong><br>
+        · Cucumber + tomato + onion + lemon juice. Eat this first, before anything else.<br><br>
+        <strong>Then:</strong><br>
+        · 2 rotis (millet preferred — bajra / jowar / ragi) <span class="bx ok">best choice</span><br>
+        · OR 150g cooked rice — max 2× per week, not today if training day<br>
+        · 1 cup dal (rotate: masoor, rajma, chana, moong dal — all iron-rich)<br>
+        · Sabzi (palak-based 3–4× per week: palak dal, palak aloo, methi aloo)<br>
+        <div class="nt ok">🍋 Squeeze lemon on dal every single day. Vitamin C increases non-heme iron absorption from dal by 2–3×. This one habit makes a measurable difference.</div>
+      </div>
+    </div>
+
+    <!-- PRE-WORKOUT -->
+    <div class="card">
+      <div class="ch info"><div class="ct">Pre-workout <span class="bx i">30–45 min before gym</span></div><div class="cm">~120 kcal · P 3g · C 28g · F 0g</div></div>
+      <div class="cb">
+        · 1 medium banana (fast carbs for energy)<br>
+        · Black coffee (no sugar — performance boost + fat oxidation)
+        <div class="nt i">Never train fasted. With her blood sugar concern, the pre-workout banana is not optional — it prevents hypoglycaemia during intense sessions.</div>
+      </div>
+    </div>
+
+    <!-- POST-WORKOUT -->
+    <div class="card">
+      <div class="ch"><div class="ct">Post-workout</div><div class="cm">~180 kcal · P 25g · C 15g · F 2g · Within 30–60 min of finishing</div></div>
+      <div class="cb">
+        · Whey protein with water (1 scoop)<br>
+        · 1 medium fruit — <strong>orange, guava, or papaya preferred</strong> (Vitamin C also helps iron absorption)<br>
+        <div class="nt w">Avoid mango, banana, and chikoo as post-workout fruit — too high sugar for her current blood glucose levels. Orange and guava are ideal: low sugar + high Vitamin C.</div>
+      </div>
+    </div>
+
+    <!-- DINNER -->
+    <div class="card hi">
+      <div class="ch acc"><div class="ct">Dinner <span class="bx d">Biggest protein meal</span></div><div class="cm">~400 kcal · P 30g · C 38g · F 11g · Time: 7:30–9:00pm</div></div>
+      <div class="cb">
+        <strong>Start with salad — mandatory:</strong><br>
+        · Cucumber, tomato, green chutney. Always before the meal.<br><br>
+        · 2 rotis (training day — millet or wheat)<br>
+        · Palak paneer OR paneer bhurji (80–100g paneer) <span class="bx ok">iron + protein</span><br>
+        · OR rajma / chana dal (excellent iron + protein alternative)<br>
+        · Sabzi — any vegetable<br>
+        <div class="nt ok">🚶 After dinner — 10–15 minute slow walk is mandatory. Blood sugar management. Even walking inside the house is fine.</div>
+        <div class="nt d">No rice at dinner — ever. Even on training days. The 2 rotis provide enough carbs for overnight recovery.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── REST DAY ── -->
+  <div class="diet-variant" id="diet-rest">
+    <div class="al i"><strong>Rest day total: 1,500 kcal · P 90g · C 165g · F 42g.</strong> Carbs are lower since there's no training session to fuel. Fats go up slightly to compensate and maintain satiety.</div>
+
+    <!-- BREAKFAST -->
+    <div class="card">
+      <div class="ch acc"><div class="ct">Breakfast</div><div class="cm">~350 kcal · P 28g · C 22g · F 14g · Time: 8:00–9:00am</div></div>
+      <div class="cb">
+        · 1 whole egg + 3 egg whites as omelet with palak and vegetables<br>
+        · 1–2 millet or multigrain rotis (1 on rest day, not 2)<br>
+        · 1 small bowl curd (no sugar)<br>
+        · Black coffee or green tea (no sugar)
+        <div class="nt ok">On rest days, no urgency to eat early. Slightly later breakfast naturally narrows the eating window and helps maintain the deficit.</div>
+      </div>
+    </div>
+
+    <!-- LUNCH -->
+    <div class="card">
+      <div class="ch"><div class="ct">Lunch</div><div class="cm">~420 kcal · P 25g · C 48g · F 12g · Time: 1:00–2:00pm</div></div>
+      <div class="cb">
+        <strong>Salad first — mandatory.</strong><br><br>
+        · 2 rotis (millet or wheat)<br>
+        · OR 150g cooked rice (rest day is one of the allowed rice days — max 2×/week)<br>
+        · 1 cup dal — rotate masoor, rajma, chana<br>
+        · Palak sabzi or any vegetable<br>
+        <div class="nt ok">🍋 Squeeze lemon on dal — iron absorption protocol applies every day, not just training days.</div>
+      </div>
+    </div>
+
+    <!-- EVENING SNACK (replaces pre-workout) -->
+    <div class="card">
+      <div class="ch"><div class="ct">Evening snack <span class="bx w">replaces pre-workout</span></div><div class="cm">~120 kcal · P 10g · C 8g · F 5g · Time: 4:30–5:30pm</div></div>
+      <div class="cb">
+        · 1 small bowl curd (150g) with roasted jeera and black salt<br>
+        · OR 30g roasted chana (iron + protein + keeps blood sugar stable)<br>
+        · Black coffee or green tea (no sugar)
+      </div>
+    </div>
+
+    <!-- DINNER -->
+    <div class="card hi">
+      <div class="ch acc"><div class="ct">Dinner <span class="bx d">High protein, lower carb</span></div><div class="cm">~430 kcal · P 27g · C 32g · F 15g · Time: 7:30–8:30pm</div></div>
+      <div class="cb">
+        <strong>Salad first.</strong><br><br>
+        · 1 roti only on rest days (not 2)<br>
+        · Palak paneer / paneer bhurji / rajma (100g paneer or 1 cup rajma)<br>
+        · Large bowl sabzi<br>
+        · 1 small bowl curd (100g)
+        <div class="nt ok">Rest day dinner is slightly higher fat — intentional. Healthy fats from paneer and curd keep her satisfied through the night without spiking blood sugar.</div>
+        <div class="nt ok">🚶 Post-dinner walk — still mandatory on rest days. Blood sugar protocol does not take days off.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- IRON FOODS -->
+  <div class="slbl">Iron-rich foods — include daily</div>
+  <div class="stit">Anaemia recovery<br>through food.</div>
+
+  <div class="card hi-teal">
+    <div class="ch teal"><div class="ct">✓ Eat these every day · Anaemia protocol</div></div>
+    <div class="cb">
+      <strong>Best iron sources for home cooking:</strong><br>
+      · Palak (spinach) — omelet, dal, sabzi · 3–4×/week minimum<br>
+      · Masoor dal, chana dal, rajma — rotate daily<br>
+      · Methi (fenugreek) — in roti dough, omelet, sabzi<br>
+      · Ragi & bajra rotis — iron + low GI (double benefit)<br>
+      · Pumpkin seeds or sunflower seeds (snack or in salad)<br>
+      · Poha with peanuts + lemon — good iron breakfast option<br>
+      <div class="nt ok"><strong>Vitamin C rule:</strong> Always pair iron-rich foods with Vitamin C — lemon on dal, guava or orange post-workout, amla chutney with rotis. Vitamin C increases absorption of plant iron by 2–3×.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="ct" style="color:var(--accent)">Avoid completely</div></div>
+    <div class="cb">Fruit juices and packaged drinks · Sugary tea/chai · Biscuits, namkeen, chips · White bread (maida) · Sweets and mithai · Rice at dinner · Mango, chikoo, banana as post-workout fruit · Restaurant gravy curries · Packaged "diet" snacks (usually high sugar)</div>
+  </div>
+
+  <div class="al w"><strong>Cooking oil rule:</strong> Maximum 2–3 tsp oil per day across all meals. Do not eyeball it. Most fat loss diets stall because of invisible oil calories in home cooking.</div>
+
+  <div class="div"></div>
+
+  <!-- SNACKS -->
+  <div class="slbl">If hunger hits between meals</div>
+  <div class="stit">5 safe options<br>under 120 kcal.</div>
+
+  <div class="snk"><div class="snkn">1. Roasted chana — 30g</div><div class="snkb">Best blood-sugar-stable snack. Iron + protein + fibre. Keeps hunger away for 2+ hours without a glucose spike.</div><div class="snkm">~110 kcal · P 7g · Iron-rich · Low GI</div></div>
+  <div class="snk"><div class="snkn">2. Plain curd — 150g</div><div class="snkb">No sugar, no fruit. Add roasted jeera and black salt. Cool and very filling. Probiotic benefit too.</div><div class="snkm">~90 kcal · P 8g · Gut-friendly</div></div>
+  <div class="snk"><div class="snkn">3. Pumpkin or sunflower seeds — 1 small handful</div><div class="snkb">Very high in iron. Pair with a few drops of lemon for absorption. One of the best snack swaps for anaemia.</div><div class="snkm">~100 kcal · Iron-rich · Healthy fats</div></div>
+  <div class="snk"><div class="snkn">4. Cucumber + tomato + lemon salad</div><div class="snkb">Unlimited. Almost zero calories. Kills hunger fast with volume. Add black salt and chaat masala.</div><div class="snkm">~30 kcal · Zero sugar · Hydrating</div></div>
+  <div class="snk"><div class="snkn">5. 1–2 dates (sweet craving only)</div><div class="snkb">Natural iron source. Only when there's a genuine sweet craving — not daily. Limit strictly to 2 pieces.</div><div class="snkm">~110 kcal · Natural iron · High sugar — use sparingly</div></div>
+
+  <div class="al ok"><strong>Hunger management:</strong> On a deficit, some hunger is normal — especially in the first 2 weeks. Drink water first. If still hungry after 15 minutes, eat from the snack list above.</div>
+
+</div>
+
+<!-- ══════════════════════════════ WORKOUT ══════════════════════════════ -->
+<div id="workout" class="sec-anchor"></div>
+<div class="ph">
+  <div class="ph-eye">Training</div>
+  <div class="ph-title">Your workout plan.<br>4 gym + 2 home.</div>
+</div>
+<div class="cx">
+
+  <!-- WEEK STRIP -->
+  <div class="slbl">Weekly structure</div>
+  <div class="week-strip">
+    <div class="wday gym"><div class="wd-name">Mon</div><div class="wd-icon">🏋️</div><div class="wd-label">Lower 1</div></div>
+    <div class="wday home"><div class="wd-name">Tue</div><div class="wd-icon">🔥</div><div class="wd-label">Home HIIT</div></div>
+    <div class="wday gym"><div class="wd-name">Wed</div><div class="wd-icon">🏋️</div><div class="wd-label">Upper 1</div></div>
+    <div class="wday rest"><div class="wd-name">Thu</div><div class="wd-icon">🚶</div><div class="wd-label">Active Rest</div></div>
+    <div class="wday gym"><div class="wd-name">Fri</div><div class="wd-icon">🏋️</div><div class="wd-label">Lower 2</div></div>
+    <div class="wday home"><div class="wd-name">Sat</div><div class="wd-icon">💪</div><div class="wd-label">Home Abs</div></div>
+    <div class="wday gym"><div class="wd-name">Sun</div><div class="wd-icon">🏋️</div><div class="wd-label">Upper 2</div></div>
+  </div>
+  <div class="nt i" style="margin-bottom:14px">Days are a suggested template — swap based on availability. What matters is completing all 4 gym + 2 home sessions each week. 10,000 steps daily is mandatory on every day including rest days.</div>
+
+  <!-- GYM WORKOUTS -->
+  <div class="slbl">Gym workouts · 3 sets each</div>
+  <div class="stit">4 sessions per week.<br>Progressive overload.</div>
+
+  <!-- LOWER BODY 1 -->
+  <div class="card">
+    <div class="ch"><div class="ct">Lower Body 1 — Glutes & Hamstrings</div><div class="cm">Posterior chain · Go heavy on hip thrusts</div></div>
+    <div>
+      <div class="ex-row fire"><div class="ex-n">1</div><div><div class="ex-name">Hip Thrusts with Dumbbell <span class="bx d">Go Heavy</span></div><div class="ex-sets">3 × 10 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">2</div><div><div class="ex-name">Romanian Deadlifts (RDLs)</div><div class="ex-sets">10 · 8 · 6–8 reps — progressive overload</div></div></div>
+      <div class="ex-row"><div class="ex-n">3</div><div><div class="ex-name">Hamstring Curls on Machine</div><div class="ex-sets">15 · 12 · 12 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">4</div><div><div class="ex-name">Abductions on Machine</div><div class="ex-sets">Front inclined: 12 · Back inclined: 12 (per set)</div></div></div>
+      <div class="ex-row"><div class="ex-n">5</div><div><div class="ex-name">Kickback on Cable</div><div class="ex-sets">12 · 10 · 10 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">6</div><div><div class="ex-name">Calf Machine</div><div class="ex-sets">20 · 15 · 15 reps</div></div></div>
+    </div>
+  </div>
+
+  <!-- LOWER BODY 2 -->
+  <div class="card">
+    <div class="ch"><div class="ct">Lower Body 2 — Quads, Adductors & Ankle Mobility</div><div class="cm">Quad strength · knee stability · mobility</div></div>
+    <div>
+      <div class="ex-row fire"><div class="ex-n">1</div><div><div class="ex-name">Barbell Squats</div><div class="ex-sets">12 · 10 · 10 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">2</div><div><div class="ex-name">Leg Extension</div><div class="ex-sets">15 · 15 · 12–15 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">3</div><div><div class="ex-name">Reverse Lunges with Dumbbell</div><div class="ex-sets">10 reps each side × 3 sets</div></div></div>
+      <div class="ex-row"><div class="ex-n">4</div><div><div class="ex-name">Adductor on Machine</div><div class="ex-sets">3 sets — comfortable range of motion</div></div></div>
+      <div class="ex-row"><div class="ex-n">5</div><div><div class="ex-name">Tibia Raise with Kettlebell</div><div class="ex-sets">3 sets — ankle mobility & shin strength</div></div></div>
+      <div class="ex-row"><div class="ex-n">6</div><div><div class="ex-name">ATG Split Squat</div><div class="ex-sets">Free — depth & form focus, no load needed</div></div></div>
+    </div>
+  </div>
+
+  <!-- UPPER BODY 1 -->
+  <div class="card">
+    <div class="ch"><div class="ct">Upper Body 1 — Back, Shoulders & Core</div><div class="cm">Supersets: perform pairs back-to-back</div></div>
+    <div>
+      <div class="ex-row"><div class="ex-n">1</div><div><div class="ex-name">Assisted Pull-Ups</div><div class="ex-sets">3 sets — as many clean reps as possible</div></div></div>
+      <div class="ex-row fire"><div class="ex-n">2</div><div><div class="ex-name">Rack Pulls <span class="bx d">Go Heavy</span></div><div class="ex-sets">3 × 12 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">3</div><div><div class="ex-name">Lat Pulldown <span class="bx i">⚡ Superset</span></div><div class="ex-sets">12 reps · paired with Plate Front Raises · 12 reps · no rest between pair</div></div></div>
+      <div class="ex-row"><div class="ex-n">4</div><div><div class="ex-name">Single Arm DB Row <span class="bx i">⚡ Superset</span></div><div class="ex-sets">10 reps each side · paired with Lateral Raises · 12 reps · no rest between pair</div></div></div>
+      <div class="ex-row"><div class="ex-n">5</div><div><div class="ex-name">Reverse Fly on Machine</div><div class="ex-sets">3 × 12–15 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">6</div><div><div class="ex-name">Cable Crunches</div><div class="ex-sets">3 × 12 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">7</div><div><div class="ex-name">Hanging Leg Raises</div><div class="ex-sets">3 sets — as many controlled reps as possible</div></div></div>
+    </div>
+  </div>
+
+  <!-- UPPER BODY 2 -->
+  <div class="card">
+    <div class="ch"><div class="ct">Upper Body 2 — Chest, Triceps, Biceps & Core</div><div class="cm">Supersets: perform pairs back-to-back</div></div>
+    <div>
+      <div class="ex-row"><div class="ex-n">W</div><div><div class="ex-name">Wall Push-Ups (warm-up)</div><div class="ex-sets">3 sets — warm up chest + shoulders</div></div></div>
+      <div class="ex-row"><div class="ex-n">1</div><div><div class="ex-name">Bench Press with Free Barbell</div><div class="ex-sets">3 × 15–20 reps (light-moderate, form focus)</div></div></div>
+      <div class="ex-row"><div class="ex-n">2</div><div><div class="ex-name">45° Incline Bench Press</div><div class="ex-sets">3 × 12–15 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">3</div><div><div class="ex-name">Chest Fly on Machine</div><div class="ex-sets">3 sets — full range of motion, controlled</div></div></div>
+      <div class="ex-row"><div class="ex-n">4</div><div><div class="ex-name">Bicep Curl (10kg bar) <span class="bx i">⚡ Superset</span></div><div class="ex-sets">12 reps · paired with Narrow Grip Curl · 10 reps · no rest between</div></div></div>
+      <div class="ex-row"><div class="ex-n">5</div><div><div class="ex-name">Tricep Pushdown on Cable <span class="bx i">⚡ Superset</span></div><div class="ex-sets">12 reps · paired with Overhead Tricep Extension · 10 reps</div></div></div>
+      <div class="ex-row"><div class="ex-n">6</div><div><div class="ex-name">Side-to-Side Cable + Standing Cable Twist</div><div class="ex-sets">3 × 15 reps each side</div></div></div>
+    </div>
+  </div>
+
+  <div class="nt ok" style="margin-bottom:14px"><strong>Progressive overload:</strong> When all reps are completed with good form, increase weight next session. Rest: 60–90s isolation, 90–120s for compounds (squats, deadlifts, bench, rack pulls).</div>
+
+  <div class="div"></div>
+
+  <!-- HOME WORKOUTS -->
+  <div class="slbl">Home workouts · 2 sessions per week</div>
+  <div class="stit">Bodyweight only.<br>Do not underestimate these.</div>
+
+  <div class="card">
+    <div class="ch amber"><div class="ct">Home Day 1 — 30-Minute HIIT Cardio</div><div class="cm">No equipment · Full body · High intensity</div></div>
+    <div class="cb">
+      Follow the <strong>SELF 30-minute HIIT workout — No Equipment at Home</strong> on YouTube.<br>
+      Includes warm-up, timed intervals, and cool-down. Designed exactly for no-equipment home sessions.<br><br>
+      Intensity target: should leave you breathless. Complete all rounds. If too intense, reduce rest intervals — never skip moves.
+      <div class="nt w">Now that she's at home (not a hostel room), she has more space. Push intensity higher than before.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch amber"><div class="ct">Home Day 2 — Core Circuits + Push-ups</div><div class="cm">2 circuits · 3 sets each</div></div>
+    <div class="cb">
+      <strong>Warm-up:</strong> Push-ups on floor — 3 sets, as many reps as possible. Building toward full push-up capacity.
+    </div>
+    <div style="padding:0 15px 14px">
+      <div class="circuit">
+        <div class="circuit-hd">Circuit 1 · 3 sets · 5 sec rest between exercises · 2 min between sets</div>
+        <div class="circuit-row">Abs Crunches <span class="circuit-reps">15 reps</span></div>
+        <div class="circuit-row">Leg Raises <span class="circuit-reps">15 reps</span></div>
+        <div class="circuit-row">Bicycle Crunches <span class="circuit-reps">15 reps</span></div>
+      </div>
+      <div class="circuit">
+        <div class="circuit-hd">Circuit 2 · 3 sets · 5 sec rest between exercises · 2 min between sets</div>
+        <div class="circuit-row">Plank Side to Side <span class="circuit-reps">controlled reps</span></div>
+        <div class="circuit-row">Mountain Climbers <span class="circuit-reps">controlled pace</span></div>
+        <div class="circuit-row">Bear Hold with Knee Taps <span class="circuit-reps">alternate taps</span></div>
+        <div class="circuit-row">Plank Hold <span class="circuit-reps">as long as possible</span></div>
+      </div>
+    </div>
+    <div class="cb" style="padding-top:0">
+      <div class="nt w">Focus on control and breathing in Circuit 2 — not speed. Quality reps beat rushed ones every time.</div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- POST-MEAL WALKS -->
+  <div class="slbl">Post-meal walks · new · mandatory</div>
+  <div class="stit">The simplest blood sugar<br>tool available.</div>
+
+  <div class="walk-grid">
+    <div class="walk-col dark">
+      <div class="wc-icon">☀️</div>
+      <div class="wc-title">After Lunch</div>
+      <div class="wc-desc">10–15 min slow walk. Glucose peaks 30–45 min after eating. Movement in this window directly reduces the spike.</div>
+    </div>
+    <div class="walk-col dark">
+      <div class="wc-icon">🌙</div>
+      <div class="wc-title">After Dinner</div>
+      <div class="wc-desc">10–15 min walk. Even inside the house counts. Reduces overnight blood glucose and improves insulin sensitivity over time.</div>
+    </div>
+  </div>
+
+  <div class="al d"><strong>Why this is non-negotiable:</strong> Fasting glucose at 126.80 mg/dL. Post-meal walks are the most effective non-medication intervention for blood sugar management available to her right now. Do not skip.</div>
+
+  <div class="div"></div>
+
+  <!-- 10K STEPS -->
+  <div class="slbl">Daily step target</div>
+  <div class="card">
+    <div class="ch teal"><div class="ct">10,000 Steps — Every Single Day <span class="bx ok">Mandatory</span></div></div>
+    <div class="cb">
+      Walking is not optional — it contributes significantly to NEAT (Non-Exercise Activity Thermogenesis) and is now doubly important for blood sugar management. Track on StepSetGo or Strava.<br><br>
+      · Counts on rest days, gym days, and home days<br>
+      · Morning walk + evening walk split is fine<br>
+      · At home, morning outdoor walk + post-meal walks will cover most of this naturally
+      <div class="nt ok">Post-meal walks (after lunch and dinner) together account for ~3,000–4,000 steps on their own. The remaining steps are easy to reach with a morning walk.</div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- TRAINING NOTES -->
+  <div class="slbl">Training notes</div>
+  <div class="card">
+    <div class="ch"><div class="ct">General rules</div></div>
+    <div>
+      <div class="tr"><div class="trm">Progressive overload</div><div class="trd">When all reps are completed with good form, add weight next session. This is what drives muscle development and metabolic improvement over time.</div></div>
+      <div class="tr"><div class="trm">Never train fasted</div><div class="trd">With blood sugar at 126.80, always have pre-workout banana + coffee 30–45 min before. Fasted training can cause hypoglycaemia — do not risk it.</div></div>
+      <div class="tr"><div class="trm">Rest times</div><div class="trd">60–90 seconds for isolation. 90–120 seconds for compounds (squats, deadlifts, bench, rack pulls).</div></div>
+      <div class="tr"><div class="trm">Hydration during training</div><div class="trd">500ml–1L water during gym sessions. Dehydration raises blood sugar concentration and kills performance.</div></div>
+      <div class="tr"><div class="trm">Sleep</div><div class="trd">7–8 hours minimum. Poor sleep raises cortisol, worsens insulin resistance, and makes fat loss nearly impossible. At home, she has more control over this now — use it.</div></div>
+    </div>
+  </div>
+
+  <div class="al ok"><strong>Progress check:</strong> 3 kg lost since January — from 64 kg to 61 kg. Good work. Next blood test in 8–12 weeks to track improvement in fasting glucose and haemoglobin. That's the new progress metric alongside the scale.</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="foot">
+  <div class="footn">Seerat Bhatia</div>
+  Fat Loss · Blood Sugar Management · Iron Restoration<br>
+  Updated Plan — April 2026 · Review in 8–12 weeks (+ blood test)<br>
+  Female · 21 yrs · 61 kg · 153 cm · Home meals · 4× gym<br><br>
+  <span style="font-size:11px;color:rgba(255,255,255,0.18)">This plan is for fitness purposes only and does not replace medical advice. Consult a physician regarding the fasting glucose reading.</span>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <a href="#overview" onclick="hl(this)"><span class="bnav-icon">📊</span>Overview</a>
+  <a href="#diet" onclick="hl(this)"><span class="bnav-icon">🍽</span>Diet</a>
+  <a href="#workout" onclick="hl(this)"><span class="bnav-icon">🏋️</span>Workout</a>
+</nav>
+
+<script>
+function showDiet(type, btn) {
+  document.querySelectorAll('.diet-variant').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.day-toggle-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('diet-' + type).classList.add('active');
+  btn.classList.add('active');
+}
+function hl(el) {
+  document.querySelectorAll('.bnav a').forEach(a => a.style.color = '');
+  el.style.color = '#fff';
+  setTimeout(() => { el.style.color = ''; }, 800);
+}
+const anchors = ['overview','diet','workout'];
+const navLinks = document.querySelectorAll('.bnav a');
+function updateNav() {
+  let c = anchors[0];
+  anchors.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 80) c = id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + c ? '#ffffff' : '';
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+</script>
+</body>
+</html>
